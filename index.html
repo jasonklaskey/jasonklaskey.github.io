@@ -4,67 +4,124 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Jason Laskey - DevOps Engineer</title>
-<meta name="description" content="DevOps engineer in Cape Town. Self-hosting, monitoring, CI/CD and AI-assisted engineering.">
+<meta name="description" content="DevOps engineer in Cape Town. Terraform, Ansible, Kubernetes, CI/CD and AI-assisted engineering.">
 <style>
-:root{--bg:#0f1419;--card:#1a212b;--text:#e6edf3;--muted:#8b98a5;--accent:#4cc2ff;--line:#2a3441}
-@media (prefers-color-scheme:light){:root{--bg:#f7f8fa;--card:#fff;--text:#1a2230;--muted:#5b6674;--accent:#0b6bcb;--line:#dde2e8}}
+:root{--bg:#f7f8fa;--card:#fff;--text:#1a2230;--muted:#5b6674;--accent:#0b6bcb;--line:#dde2e8;--ok:#137333;--okbg:#e6f4ea}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1419;--card:#1a212b;--text:#e6edf3;--muted:#9aa7b4;--accent:#4cc2ff;--line:#2a3441;--ok:#6ee7a0;--okbg:#12301f}}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
-main{max-width:860px;margin:0 auto;padding:56px 20px 72px}
-h1{font-size:2.4rem;margin:0 0 8px}
-h2{font-size:1.25rem;margin:44px 0 14px;padding-bottom:6px;border-bottom:1px solid var(--line)}
-p{margin:0 0 12px}
-.lead{color:var(--muted);font-size:1.1rem}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.65 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+main{max-width:920px;margin:0 auto;padding:0 20px 72px}
+nav{display:flex;justify-content:space-between;align-items:center;padding:20px 0;font-size:.95rem}
+nav a{margin-left:18px;color:var(--muted)}
+nav strong{font-weight:600}
 a{color:var(--accent);text-decoration:none}
 a:hover{text-decoration:underline}
-.tags{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
-.tags b{flex-basis:100%;font-weight:600;color:var(--muted);font-size:.85rem;text-transform:uppercase;letter-spacing:.04em;margin-top:6px}
+.hero{padding:48px 0 36px}
+.pill{display:inline-block;background:var(--okbg);color:var(--ok);font-size:.82rem;padding:3px 12px;border-radius:999px;margin-bottom:14px}
+h1{font-size:clamp(2.2rem,6vw,3.4rem);line-height:1.1;margin:0 0 12px;letter-spacing:-.02em}
+.lead{font-size:1.2rem;color:var(--muted);max-width:640px;margin:0 0 24px}
+.btn{display:inline-block;padding:10px 20px;border-radius:10px;font-weight:500;margin:0 10px 10px 0}
+.btn.p{background:var(--accent);color:#fff}
+.btn.s{border:1px solid var(--line);color:var(--text);background:var(--card)}
+.btn:hover{text-decoration:none;opacity:.9}
+.stats{display:flex;gap:32px;flex-wrap:wrap;margin-top:28px}
+.stats div{font-size:.9rem;color:var(--muted)}
+.stats b{display:block;font-size:2rem;color:var(--text);font-weight:600;line-height:1.1}
+section{padding-top:48px}
+h2{font-size:1.5rem;margin:0 0 6px;letter-spacing:-.01em}
+.sub{color:var(--muted);margin:0 0 20px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}
+.tags b{width:120px;font-weight:600;color:var(--muted);font-size:.85rem}
 .tag{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:2px 12px;font-size:.9rem}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
-.card h3{margin:0 0 4px;font-size:1rem}
-.card p{margin:0;color:var(--muted);font-size:.92rem}
-ol{padding-left:22px}
-li{margin:6px 0}
-footer{margin-top:48px;color:var(--muted);font-size:.9rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.card h3{margin:0 0 6px;font-size:1.05rem}
+.card p{margin:0;color:var(--muted);font-size:.93rem}
+.priv{font-size:.75rem;border:1px solid var(--line);border-radius:6px;padding:0 6px;color:var(--muted);margin-left:6px;font-weight:400}
+.pipes{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.pipes div{display:flex;justify-content:space-between;align-items:center;padding:12px 18px;border-bottom:1px solid var(--line)}
+.pipes div:last-child{border-bottom:0}
+.pipes img{height:20px;display:block}
+.road{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px;counter-reset:n}
+.road div{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--c);border-radius:10px;padding:12px 14px;counter-increment:n}
+.road div::before{content:counter(n) ". ";color:var(--muted)}
+.road small{display:block;color:var(--muted);margin-top:2px}
+footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);color:var(--muted);font-size:.9rem}
+@media(max-width:560px){.tags b{width:100%}nav a{margin-left:12px}}
 </style>
 </head>
 <body>
 <main>
+<nav><strong>Jason Laskey</strong><span><a href="#projects">Projects</a><a href="#pipelines">Pipelines</a><a href="#roadmap">Roadmap</a><a href="#contact">Contact</a></span></nav>
+
+<header class="hero">
+<span class="pill">Open to DevOps opportunities</span>
 <h1>Jason Laskey</h1>
-<p class="lead">DevOps engineer in Cape Town. Learning in public: self-hosting, monitoring, CI/CD and AI-assisted engineering.</p>
-<p><a href="https://github.com/jasonklaskey">GitHub: jasonklaskey</a></p>
+<p class="lead">DevOps engineer in Cape Town. I build and automate infrastructure with Terraform, Ansible, Kubernetes and CI/CD, and I use AI tools to learn and ship faster.</p>
+<a class="btn p" href="#projects">See my work</a><a class="btn s" href="https://github.com/jasonklaskey">GitHub</a>
+<div class="stats"><div><b>7</b>projects</div><div><b>16</b>tools</div><div><b>7</b>certifications planned</div></div>
+</header>
 
+<section id="about">
+<h2>About</h2>
+<p class="sub" style="max-width:700px">I learn in public: self-hosting, monitoring, CI/CD and AI-assisted engineering. Every project below is small, runs from a single command and is checked by a pipeline. I am working through cloud, Kubernetes and Terraform certifications.</p>
+</section>
+
+<section id="skills">
 <h2>Skills</h2>
-<div class="tags">
-<b>Cloud</b><span class="tag">AWS</span><span class="tag">Azure</span><span class="tag">GCP</span><span class="tag">OpenStack</span>
-<b>IaC and config</b><span class="tag">Terraform</span><span class="tag">Terragrunt</span><span class="tag">Ansible</span><span class="tag">Puppet</span>
-<b>CI/CD</b><span class="tag">GitHub Actions</span><span class="tag">GitLab</span><span class="tag">Jenkins</span><span class="tag">ArgoCD</span>
-<b>Containers</b><span class="tag">Docker</span><span class="tag">Kubernetes</span><span class="tag">Helm</span>
-<b>AI</b><span class="tag">Claude Code</span>
-</div>
+<p class="sub">Tools I work with and am building depth in.</p>
+<div class="tags"><b>Cloud</b><span class="tag">AWS</span><span class="tag">Azure</span><span class="tag">GCP</span><span class="tag">OpenStack</span></div>
+<div class="tags"><b>IaC and config</b><span class="tag">Terraform</span><span class="tag">Terragrunt</span><span class="tag">Ansible</span><span class="tag">Puppet</span></div>
+<div class="tags"><b>CI/CD</b><span class="tag">GitHub Actions</span><span class="tag">GitLab</span><span class="tag">Jenkins</span><span class="tag">ArgoCD</span></div>
+<div class="tags"><b>Containers</b><span class="tag">Docker</span><span class="tag">Kubernetes</span><span class="tag">Helm</span></div>
+<div class="tags"><b>AI</b><span class="tag">Claude Code</span></div>
+</section>
 
+<section id="projects">
 <h2>Projects</h2>
+<p class="sub">Small, working and open source.</p>
 <div class="grid">
-<div class="card"><h3>Course Lens (private)</h3><p>Turns Udemy and YouTube lectures into study notes and flashcards, with a Kanban study planner. Runs locally in Docker.</p></div>
-<div class="card"><h3><a href="https://github.com/jasonklaskey/terraform-docker-starter">terraform-docker-starter</a></h3><p>Terraform manages an nginx container locally.</p></div>
+<div class="card"><h3>Course Lens<span class="priv">private</span></h3><p>Turns Udemy and YouTube lectures into study notes and flashcards, with a Kanban study planner. Runs locally in Docker.</p></div>
+<div class="card"><h3><a href="https://github.com/jasonklaskey/terraform-docker-starter">terraform-docker-starter</a></h3><p>Terraform manages an nginx container locally. An infrastructure-as-code starter.</p></div>
 <div class="card"><h3><a href="https://github.com/jasonklaskey/github-actions-ci-demo">github-actions-ci-demo</a></h3><p>CI pipeline that lints, tests and builds a Docker image for a small Python app.</p></div>
 <div class="card"><h3><a href="https://github.com/jasonklaskey/helm-chart-starter">helm-chart-starter</a></h3><p>Minimal Helm chart for a small web app, linted in CI.</p></div>
 <div class="card"><h3><a href="https://github.com/jasonklaskey/ansible-server-baseline">ansible-server-baseline</a></h3><p>Admin user, hardened SSH and a firewall on a fresh server.</p></div>
 <div class="card"><h3><a href="https://github.com/jasonklaskey/terragrunt-multi-env">terragrunt-multi-env</a></h3><p>Dev and staging from one shared Terraform module.</p></div>
 <div class="card"><h3><a href="https://github.com/jasonklaskey/monitoring-stack">monitoring-stack</a></h3><p>Prometheus and Grafana with one docker compose up.</p></div>
 </div>
+</section>
 
+<section id="pipelines">
+<h2>Pipelines</h2>
+<p class="sub">Live status from GitHub Actions.</p>
+<div class="pipes">
+<div><a href="https://github.com/jasonklaskey/github-actions-ci-demo/actions">github-actions-ci-demo</a><img alt="CI status" src="https://github.com/jasonklaskey/github-actions-ci-demo/actions/workflows/ci.yml/badge.svg"></div>
+<div><a href="https://github.com/jasonklaskey/helm-chart-starter/actions">helm-chart-starter</a><img alt="CI status" src="https://github.com/jasonklaskey/helm-chart-starter/actions/workflows/ci.yml/badge.svg"></div>
+<div><a href="https://github.com/jasonklaskey/ansible-server-baseline/actions">ansible-server-baseline</a><img alt="CI status" src="https://github.com/jasonklaskey/ansible-server-baseline/actions/workflows/ci.yml/badge.svg"></div>
+<div><a href="https://github.com/jasonklaskey/terragrunt-multi-env/actions">terragrunt-multi-env</a><img alt="CI status" src="https://github.com/jasonklaskey/terragrunt-multi-env/actions/workflows/ci.yml/badge.svg"></div>
+<div><a href="https://github.com/jasonklaskey/monitoring-stack/actions">monitoring-stack</a><img alt="CI status" src="https://github.com/jasonklaskey/monitoring-stack/actions/workflows/ci.yml/badge.svg"></div>
+</div>
+</section>
+
+<section id="roadmap">
 <h2>Certification roadmap</h2>
-<ol>
-<li>AWS Certified AI Practitioner</li>
-<li>AWS Certified Solutions Architect - Associate</li>
-<li>AWS Certified DevOps Engineer - Professional</li>
-<li>Kubernetes (CNCF)</li>
-<li>HashiCorp Certified: Terraform Associate</li>
-</ol>
+<p class="sub">Seven exams, in this order.</p>
+<div class="road">
+<div style="--c:#ff9900">AWS Certified AI Practitioner</div>
+<div style="--c:#ff9900">AWS Certified Solutions Architect - Associate</div>
+<div style="--c:#ff9900">AWS Certified DevOps Engineer - Professional</div>
+<div style="--c:#326ce5">Kubernetes and Cloud Native Associate (KCNA)</div>
+<div style="--c:#7b42bc">HashiCorp Certified: Terraform Associate</div>
+<div style="--c:#0078d4">Microsoft Azure Administrator (AZ-104)</div>
+<div style="--c:#34a853">Google Cloud Associate Cloud Engineer</div>
+</div>
+</section>
 
-<footer>Built with Claude Code.</footer>
+<footer id="contact">
+<a class="btn p" href="https://github.com/jasonklaskey">Contact me on GitHub</a>
+<div>Built with Claude Code.</div>
+</footer>
 </main>
 </body>
 </html>
