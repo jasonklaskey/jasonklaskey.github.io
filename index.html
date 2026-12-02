@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jason Laskey - DevOps Engineer</title>
+<meta name="description" content="DevOps engineer in Cape Town. Self-hosting, monitoring, CI/CD and AI-assisted engineering.">
+<style>
+:root{--bg:#0f1419;--card:#1a212b;--text:#e6edf3;--muted:#8b98a5;--accent:#4cc2ff;--line:#2a3441}
+@media (prefers-color-scheme:light){:root{--bg:#f7f8fa;--card:#fff;--text:#1a2230;--muted:#5b6674;--accent:#0b6bcb;--line:#dde2e8}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+main{max-width:860px;margin:0 auto;padding:56px 20px 72px}
+h1{font-size:2.4rem;margin:0 0 8px}
+h2{font-size:1.25rem;margin:44px 0 14px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+p{margin:0 0 12px}
+.lead{color:var(--muted);font-size:1.1rem}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.tags b{flex-basis:100%;font-weight:600;color:var(--muted);font-size:.85rem;text-transform:uppercase;letter-spacing:.04em;margin-top:6px}
+.tag{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:2px 12px;font-size:.9rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.card h3{margin:0 0 4px;font-size:1rem}
+.card p{margin:0;color:var(--muted);font-size:.92rem}
+ol{padding-left:22px}
+li{margin:6px 0}
+footer{margin-top:48px;color:var(--muted);font-size:.9rem}
+</style>
+</head>
+<body>
+<main>
+<h1>Jason Laskey</h1>
+<p class="lead">DevOps engineer in Cape Town. Learning in public: self-hosting, monitoring, CI/CD and AI-assisted engineering.</p>
+<p><a href="https://github.com/jasonklaskey">GitHub: jasonklaskey</a></p>
+
+<h2>Skills</h2>
+<div class="tags">
+<b>Cloud</b><span class="tag">AWS</span><span class="tag">Azure</span><span class="tag">GCP</span><span class="tag">OpenStack</span>
+<b>IaC and config</b><span class="tag">Terraform</span><span class="tag">Terragrunt</span><span class="tag">Ansible</span><span class="tag">Puppet</span>
+<b>CI/CD</b><span class="tag">GitHub Actions</span><span class="tag">GitLab</span><span class="tag">Jenkins</span><span class="tag">ArgoCD</span>
+<b>Containers</b><span class="tag">Docker</span><span class="tag">Kubernetes</span><span class="tag">Helm</span>
+<b>AI</b><span class="tag">Claude Code</span>
+</div>
+
+<h2>Projects</h2>
+<div class="grid">
+<div class="card"><h3>Course Lens (private)</h3><p>Turns Udemy and YouTube lectures into study notes and flashcards, with a Kanban study planner. Runs locally in Docker.</p></div>
+<div class="card"><h3><a href="https://github.com/jasonklaskey/terraform-docker-starter">terraform-docker-starter</a></h3><p>Terraform manages an nginx container locally.</p></div>
+<div class="card"><h3><a href="https://github.com/jasonklaskey/github-actions-ci-demo">github-actions-ci-demo</a></h3><p>CI pipeline that lints, tests and builds a Docker image for a small Python app.</p></div>
+<div class="card"><h3><a href="https://github.com/jasonklaskey/helm-chart-starter">helm-chart-starter</a></h3><p>Minimal Helm chart for a small web app, linted in CI.</p></div>
+<div class="card"><h3><a href="https://github.com/jasonklaskey/ansible-server-baseline">ansible-server-baseline</a></h3><p>Admin user, hardened SSH and a firewall on a fresh server.</p></div>
+<div class="card"><h3><a href="https://github.com/jasonklaskey/terragrunt-multi-env">terragrunt-multi-env</a></h3><p>Dev and staging from one shared Terraform module.</p></div>
+<div class="card"><h3><a href="https://github.com/jasonklaskey/monitoring-stack">monitoring-stack</a></h3><p>Prometheus and Grafana with one docker compose up.</p></div>
+</div>
+
+<h2>Certification roadmap</h2>
+<ol>
+<li>AWS Certified AI Practitioner</li>
+<li>AWS Certified Solutions Architect - Associate</li>
+<li>AWS Certified DevOps Engineer - Professional</li>
+<li>Kubernetes (CNCF)</li>
+<li>HashiCorp Certified: Terraform Associate</li>
+</ol>
+
+<footer>Built with Claude Code.</footer>
+</main>
+</body>
+</html>
